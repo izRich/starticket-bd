@@ -1,0 +1,11 @@
+name: Connection test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check page access
+        run: |
+          curl -s -o /dev/null -w "HTTP status: %{http_code}\n" -A "StarTicketBD-test (personal, low-frequency)" "https://starcineplex.com/movies/avengers-doomsday"
+          echo "--- robots.txt ---"
+          curl -s -A "StarTicketBD-test (personal, low-frequency)" "https://starcineplex.com/robots.txt" | head -30
